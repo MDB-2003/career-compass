@@ -2,7 +2,7 @@
 
 A guided website that helps students use AI for career development, from "who am I professionally" to "I'm ready for the interview."
 
-This is a side project, built under the guidance of Alejandro Fernandez.
+This is a side project, built under the guidance of Alejandro Fernandez. Live site: https://career.uhcompass.org/
 
 ## What it does
 

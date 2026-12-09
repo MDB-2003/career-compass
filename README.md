@@ -15,6 +15,12 @@ Students work through four parts in order. Each step gives a ready-made prompt t
 
 A short feedback form at the end goes to the author.
 
+## Screenshots
+
+| Home | Identity, step 1.1 | Readiness, step 4.2 |
+|---|---|---|
+| ![Career Compass home page with the four parts](screenshots/home.jpg) | ![Step 1.1 Discover: generating the uniqueness report](screenshots/identity-step.jpg) | ![Step 4.2 After the offer: salary negotiation prep](screenshots/readiness-step.jpg) |
+
 ## How it is built
 
 - A single static page (`index.html`): plain HTML, CSS and JavaScript, no build step.

@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Career Compass Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: single column, one screen visible at a time, switched by location.hash */
+  :root{
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --ink:#111111;
+    --ink-soft:#555555;
+    --line:#111111;
+    --accent:#111111;
+    --accent-ink:#ffffff;
+    --tile-1:#111111;
+    --tile-2:#111111;
+    --tile-3:#555555;
+    --tile-4:#111111;
+  }
+  /* Always light: white background, black text, regardless of system dark mode */
+
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  h1,h2,h3{font-family:"Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-weight:900; text-wrap:balance; margin:0}
+  .wrap{max-width:560px; margin:0 auto; padding-block:28px 56px}
+  [hidden]{display:none!important}
+  img{max-width:100%}
+
+  .eyebrow{
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:600;
+  }
+  .lede{color:var(--ink-soft); line-height:1.55; margin-top:10px; font-size:15.5px}
+
+  .policy-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px;
+  }
+  @media (max-width:420px){ .policy-grid{grid-template-columns:1fr} }
+  .policy-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:14px; min-width:0;
+  }
+  .policy-card .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; color:var(--accent-ink);
+    font-size:12px; font-weight:700; margin-bottom:8px;
+  }
+  .policy-card h3{font-size:15.5px}
+  .policy-card p{color:var(--ink-soft); font-size:13px; line-height:1.4; margin:6px 0 0}
+  .policy-card.p1 .num{background:var(--tile-1)}
+  .policy-card.p2 .num{background:var(--tile-2)}
+  .policy-card.p3 .num{background:var(--tile-3)}
+  .policy-card.p4 .num{background:var(--tile-4)}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--accent); color:var(--accent-ink); border:none; border-radius:9px;
+    font:inherit; font-weight:700; font-size:15px; padding:13px 20px; cursor:pointer;
+    width:100%; margin-top:28px;
+  }
+  .btn:active{opacity:.85}
+  .btn.ghost{
+    background:transparent; color:var(--accent); border:1px solid var(--accent);
+  }
+  .back{
+    background:none; border:none; color:var(--ink-soft); font:inherit; font-size:13.5px;
+    padding:8px 0; cursor:pointer; display:inline-flex; align-items:center; gap:4px;
+  }
+
+  .step-tag{
+    display:inline-block; background:var(--tile-1); color:var(--accent-ink);
+    font-size:12px; font-weight:700; letter-spacing:.04em; border-radius:6px;
+    padding:4px 9px; margin-bottom:12px;
+  }
+
+  .howto{
+    list-style:none; margin:20px 0 0; padding:0; display:flex; flex-direction:column; gap:12px;
+  }
+  .howto li{
+    display:flex; gap:12px; background:var(--surface); border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; font-size:14.5px; line-height:1.5;
+  }
+  .howto .step-n{
+    flex:none; width:24px; height:24px; border-radius:50%; background:var(--accent);
+    color:var(--accent-ink); font-size:12.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+
+  .prompt-box{
+    margin-top:22px; background:var(--surface); border:1px solid var(--line);
+    border-radius:12px; overflow:hidden;
+  }
+  .prompt-box-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:10px 14px; border-bottom:1px solid var(--line);
+  }
+  .prompt-box-head span{font-size:12.5px; font-weight:700; color:var(--ink-soft); letter-spacing:.03em; text-transform:uppercase}
+  .copy-btn{
+    flex:none; display:inline-flex; align-items:center; gap:6px;
+    background:var(--accent); color:var(--accent-ink); border:none; border-radius:7px;
+    font:inherit; font-weight:700; font-size:13px; padding:8px 12px; cursor:pointer;
+  }
+  .copy-btn.copied{background:var(--tile-3)}
+  .prompt-text{
+    padding:14px; font-size:13.5px; line-height:1.6; white-space:pre-wrap;
+    max-height:340px; overflow-y:auto; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    min-width:0;
+  }
+
+  .note{
+    margin-top:18px; font-size:13px; color:var(--ink-soft); line-height:1.5;
+    background:var(--surface); border:1px dashed var(--line); border-radius:10px; padding:12px 14px;
+  }
+
+  .ref-figure{
+    margin-top:10px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--surface);
+  }
+  .ref-figure img{display:block; width:100%; height:auto}
+  .ref-figure figcaption{font-size:12px; color:var(--ink-soft); padding:8px 10px}
+
+  .tool-list{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+  .tool-list li{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border:1px solid var(--line); border-radius:9px; padding:10px 12px;
+  }
+  .tool-list .tool-name{font-size:14px; font-weight:700; display:block}
+  .tool-list .tool-note{display:block; font-size:12.5px; color:var(--ink-soft); font-weight:400; margin-top:2px; line-height:1.4}
+  .tool-list a.claim{
+    flex:none; display:inline-flex; align-items:center; background:var(--accent); color:var(--accent-ink);
+    border-radius:7px; font-weight:700; font-size:13px; padding:8px 12px; text-decoration:none;
+  }
+
+  .field{margin-top:18px}
+  .field label{display:block; font-size:14px; font-weight:700; margin-bottom:8px}
+  .field .hint{display:block; font-weight:400; font-size:12.5px; color:var(--ink-soft); margin-top:3px}
+  .field input[type="text"], .field input[type="email"], .field input[type="password"], .field textarea, .field select{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:11px 12px;
+    font:inherit; font-size:14.5px; color:var(--ink); background:var(--surface);
+  }
+  .field textarea{resize:vertical; min-height:70px}
+  .scale{display:flex; gap:8px}
+  .scale button{
+    flex:1; display:flex; align-items:center; justify-content:center; height:40px;
+    border:1px solid var(--line); border-radius:8px; font-weight:700; font-size:14px; cursor:pointer;
+    background:var(--surface); color:var(--ink); font-family:inherit;
+  }
+  .scale button.selected{background:var(--accent); color:var(--accent-ink)}
+
+  .stars{display:flex; gap:6px}
+  .stars button{
+    background:none; border:none; padding:0; cursor:pointer; line-height:1;
+    font-size:34px; color:#dddddd;
+  }
+  .stars button.active{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HOME -->
+  <section id="screen-home">
+    <p class="eyebrow">Career Compass</p>
+    <h1 style="font-size:28px; margin-top:6px;">Find out who you are, professionally.</h1>
+    <p class="lede">This is a set of guided prompts, not a chatbot of its own. At each step you'll copy a prompt, paste it into any AI chatbot you already use, and bring the answer back to the next step. Nothing you paste is seen or stored on this site &mdash; it all happens in your own AI chat. No account is needed to use it; sign in only if you want your progress saved so you can pick up where you left off later.</p>
+
+    <p class="note" id="authBar" style="margin-top:14px;"><a href="#auth" style="color:inherit;">Sign in</a> to save your progress &mdash; optional, guest use works fine without it.</p>
+    <button class="btn ghost" id="resumeBtn" style="display:none;"></button>
+
+    <div class="policy-grid">
+      <div class="policy-card p1" style="cursor:pointer" onclick="location.hash='#step-1-1'">
+        <span class="num">1</span>
+        <h3>Identity</h3>
+        <p>Understand your own skills, strengths, and story.</p>
+      </div>
+      <div class="policy-card p2" style="cursor:pointer" onclick="location.hash='#step-2-1'">
+        <span class="num">2</span>
+        <h3>Direction</h3>
+        <p>Explore roles and see how you match up.</p>
+      </div>
+      <div class="policy-card p3" style="cursor:pointer" onclick="location.hash='#step-3-1'">
+        <span class="num">3</span>
+        <h3>Opportunity</h3>
+        <p>Get your resume ready, network, and apply.</p>
+      </div>
+      <div class="policy-card p4" style="cursor:pointer" onclick="location.hash='#step-4-1'">
+        <span class="num">4</span>
+        <h3>Readiness</h3>
+        <p>Prep for the interview, then practice it live.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px;">Jumping straight to a policy instead of starting from Identity? Each step tells you what to paste in (resume, job description) to get going on its own.</p>
+
+    <button class="btn" onclick="location.hash='#step-1-1'">Start with Identity &rarr;</button>
+
+    <p class="note">Tip: you'll reuse the same chat across several steps. If it ever gets slow, starts forgetting things, or starts making stuff up that doesn't sound right &mdash; that's normal for long chats, the model can start to hallucinate the further back its memory has to stretch. Just start a new chat and paste in your resume plus whatever you got back so far. You can also switch between different AI chatbots (ChatGPT, Claude, Gemini) whenever you like &mdash; each one has its own separate memory, so just re-paste your resume and latest answer when you switch.</p>
+  </section>
+
+  <!-- AUTH -->
+  <section id="screen-auth" hidden>
+    <button class="back" onclick="location.hash='#'">&larr; Back</button>
+    <div class="step-tag">Save Your Progress</div>
+    <h1 style="font-size:24px;">Sign in (optional)</h1>
+    <p class="lede">Signing in only remembers which steps you've completed, so you can pick up where you left off. Nothing you paste into your AI chats &mdash; your resume, job descriptions, answers &mdash; is ever stored here.</p>
+
+    <div class="field">
+      <label for="authEmail">Email</label>
+      <input type="email" id="authEmail" placeholder="you@cougarnet.uh.edu">
+    </div>
+    <div class="field">
+      <label for="authPassword">Password</label>
+      <input type="password" id="authPassword" placeholder="At least 6 characters">
+    </div>
+
+    <button class="btn" onclick="CC.signInEmail()">Sign In</button>
+    <button class="btn ghost" style="margin-top:10px;" onclick="CC.signUpEmail()">Create Account</button>
+
+    <p class="note" id="authMsg" style="display:none;"></p>
+
+    <p class="lede" style="margin-top:22px; text-align:center;">or</p>
+    <button class="btn ghost" onclick="CC.signInGoogle()">Continue with Google</button>
+
+    <button class="btn ghost" style="margin-top:22px;" onclick="location.hash='#'">Continue as Guest &rarr;</button>
+  </section>
+
+  <!-- STEP 1.1 -->
+  <section id="screen-1-1" hidden>
+    <button class="back" onclick="location.hash='#'">&larr; Back</button>
+    <div class="step-tag">Identity &middot; Step 1.1</div>
+    <h1 style="font-size:24px;">Discover: Generating the Uniqueness Report</h1>
+    <p class="lede">This prompt pulls out your unique skills, strengths, and story from your own answers, and turns them into a short report you can reuse later &mdash; including an "About Me" section for your resume and LinkedIn.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Open a chatbot of your own choice &mdash; ChatGPT, Gemini, Claude, or whichever you already use.</span></li>
+    </ol>
+
+    <div class="prompt-box" style="margin-top:16px;">
+      <div class="prompt-box-head"><span>Free Premium Tools &mdash; With Your College Email</span></div>
+      <div style="padding:14px;">
+        <p class="lede" style="margin-top:0;">Before you go further: most AI tools give students a free premium upgrade. Worth claiming now, takes about a minute each.</p>
+        <ul class="tool-list">
+          <li>
+            <div><span class="tool-name">Gemini (Google AI Pro)</span><span class="tool-note">Free for 1 year. No card charge until the trial ends &mdash; cancel anytime.</span></div>
+            <a class="claim" href="https://one.google.com/ai-student" target="_blank" rel="noopener">Claim</a>
+          </li>
+          <li>
+            <div><span class="tool-name">Cursor Pro</span><span class="tool-note">Free for 12 months with a .edu email. Also gives you access to other models inside Cursor, including Grok.</span></div>
+            <a class="claim" href="https://cursor.com/students" target="_blank" rel="noopener">Claim</a>
+          </li>
+          <li>
+            <div><span class="tool-name">Notion (Education Plan)</span><span class="tool-note">Free, unlimited pages. In Notion: Settings &rarr; Upgrade plan &rarr; &ldquo;Get free education plan,&rdquo; signed in with your school email.</span></div>
+            <a class="claim" href="https://www.notion.com/students" target="_blank" rel="noopener">Claim</a>
+          </li>
+          <li>
+            <div><span class="tool-name">ChatGPT Plus (includes Codex)</span><span class="tool-note">4 free months. Has had a claim deadline around the start of each semester &mdash; check if it's still live when you get there.</span></div>
+            <a class="claim" href="https://help.openai.com/en/articles/20001493-chatgpt-back-to-school-offer-for-students" target="_blank" rel="noopener">Claim</a>
+          </li>
+          <li>
+            <div><span class="tool-name">GitHub Student Developer Pack</span><span class="tool-note">Free GitHub Copilot, cloud credits, JetBrains, and learning platforms like DataCamp and Educative &mdash; useful later for the Direction step.</span></div>
+            <a class="claim" href="https://education.github.com/pack" target="_blank" rel="noopener">Claim</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">2</span><span>Copy the prompt below using the Copy button &mdash; no need to select or drag any text yourself.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Step 1.1</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText">I would like you to generate a detailed uniqueness report based on my skills, experiences, and passions. The report should include the following: Detailed Summaries: Two summary paragraphs describing my unique skills, talents, experiences, and passions. Emoji-filled Table: A table that lists aspects such as skills, experiences, and strengths, alongside the ideal roles for each aspect. Please include relevant emojis in the table. Challenges for Professional Growth: A section listing challenges that can help me grow professionally. "About Me" Section: A resume-style summary that highlights my key skills, passions, and professional attributes.
+
+Before you create the report, ask me the following six questions one at a time, waiting for my answer to each before asking the next:
+
+1. Skills and Talents: What are the skills or talents you possess that you are most proud of? Which of these skills do you feel come naturally to you?
+2. Impactful Experiences: Reflecting on your past experiences, which moments or achievements stand out as the most fulfilling or impactful for you? Why do they stand out?
+3. Enjoyable Activities: What activities or hobbies do you engage in that make you lose track of time because you enjoy them so much? What is it about these activities that you find so engaging?
+4. Recognized Strengths: What do others frequently compliment you on? Are there any particular strengths or attributes that people often acknowledge about you?
+5. Flow State: Can you describe a situation or task where you became so absorbed that you didn&rsquo;t notice the passage of time? What were you doing, and why do you think it had that effect on you?
+6. Passionate Topics: Are there specific topics or areas that, when you talk or think about them, you feel a surge of enthusiasm or excitement? What subjects or fields ignite your curiosity and passion the most?
+
+Once I have answered all six questions, create the report using all the requirements mentioned above.</div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">3</span><span>Paste it into the chatbot and send it. Answer the questions it asks you, honestly and in your own words.</span></li>
+      <li><span class="step-n">4</span><span>Save what it gives you back &mdash; you'll reuse it in the next step.</span></li>
+    </ol>
+
+    <button class="btn" onclick="CC.go('#step-1-2','1.1')">Continue to Step 1.2 &rarr;</button>
+  </section>
+
+  <!-- STEP 1.2 -->
+  <section id="screen-1-2" hidden>
+    <button class="back" onclick="location.hash='#step-1-1'">&larr; Back</button>
+    <div class="step-tag">Identity &middot; Step 1.2</div>
+    <h1 style="font-size:24px;">Redo the Exercise, With Your Resume</h1>
+    <p class="lede">Now you'll redo the same exercise, this time letting your resume sharpen the report &mdash; same four sections, informed by what's actually on paper.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Go back to the <strong>same chat</strong> you used for Step 1.1 &mdash; don't start a new one, so it remembers your answers and your report.</span></li>
+      <li><span class="step-n">2</span><span>Upload your resume file to that chat (or paste in its text if your chatbot can't take file uploads).</span></li>
+      <li><span class="step-n">3</span><span>Copy the prompt below using the Copy button.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Step 1.2</span>
+        <button class="copy-btn" id="copyBtn2" onclick="copyPrompt('promptText2','copyBtn2')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText2">now with my resume redo the exercise</div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">4</span><span>Paste it into the chat, after your resume, and send it.</span></li>
+    </ol>
+
+    <p class="note">What you get back is your best summary &mdash; use it to update your actual resume.</p>
+
+    <button class="btn" onclick="CC.go('#step-1-3','1.2')">Continue to Step 1.3 &rarr;</button>
+  </section>
+
+  <!-- STEP 1.3 -->
+  <section id="screen-1-3" hidden>
+    <button class="back" onclick="location.hash='#step-1-2'">&larr; Back</button>
+    <div class="step-tag">Identity &middot; Step 1.3</div>
+    <h1 style="font-size:24px;">LinkedIn Optimization</h1>
+    <p class="lede">Audit and sharpen your actual LinkedIn profile &mdash; headline, About section, Experience, and keywords &mdash; in about 15 minutes.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span><strong>Download your LinkedIn profile.</strong> Go to your profile on desktop &rarr; click &ldquo;More&rdquo; &rarr; click &ldquo;Save to PDF&rdquo;.</span></li>
+      <li><span class="step-n">2</span><span><strong>Open Claude.</strong> Go to Claude.ai, select the Sonnet model, and turn on Extended Thinking.</span></li>
+      <li><span class="step-n">3</span><span><strong>Upload your PDF and paste the prompt below.</strong></span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; LinkedIn Audit</span>
+        <button class="copy-btn" id="copyBtn3" onclick="copyPrompt('promptText3','copyBtn3')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText3">Act as a LinkedIn strategist. Audit this profile. Find what's stopping people from hiring, following, or buying from this person.
+
+Identify gaps in: Headline, About, Experience, Skills. Ask clarifying questions about my goals. Then optimize each section using:
+&rarr; XYZ formula for Experience (I accomplished X by doing Y, resulting in Z)
+&rarr; 3 bullet points max per role
+&rarr; ATS-friendly keywords.</div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">4</span><span><strong>Answer Claude's questions.</strong> The better your answers, the sharper the output.</span></li>
+      <li><span class="step-n">5</span><span><strong>Collect your optimized profile:</strong> a stronger headline, a rewritten About section, better Experience bullets, and keywords/skills you were missing.</span></li>
+      <li><span class="step-n">6</span><span><strong>Refine anything that doesn't fit</strong> with one follow-up prompt &mdash; e.g. &ldquo;This About section is too long. Cut it to 5 sentences.&rdquo;</span></li>
+      <li><span class="step-n">7</span><span><strong>Copy it to LinkedIn.</strong> Total time: about 15 minutes.</span></li>
+    </ol>
+
+    <p class="lede" style="margin-top:14px;">Want Claude to do all the heavy lifting &mdash; even send the LinkedIn messages for you? <a href="https://youtu.be/NqHd-89RycA" target="_blank" rel="noopener">Watch how here</a>.</p>
+
+    <h2 style="font-size:17px; margin-top:30px;">How do you want your profile picture to look?</h2>
+    <p class="lede" style="margin-top:6px;">Pick one of the two paths below.</p>
+
+    <div class="prompt-box" style="margin-top:16px;">
+      <div class="prompt-box-head"><span>Option A &middot; Take a real photo (recommended)</span></div>
+      <div style="padding:14px;">
+        <figure class="ref-figure" style="margin-top:0;">
+          <img src="images/profile-reference.png" alt="Reference: good professional headshots on plain backgrounds">
+          <figcaption>Aim for this look: plain background, shoulders up, natural light, genuine smile.</figcaption>
+        </figure>
+        <ol class="howto" style="margin-top:14px;">
+          <li><span class="step-n">1</span><span>Find a plain wall or neutral background &mdash; no clutter behind you.</span></li>
+          <li><span class="step-n">2</span><span>Face a window for soft natural light, not direct harsh sun.</span></li>
+          <li><span class="step-n">3</span><span>Have someone else take the photo at a normal distance &mdash; not a selfie, which distorts your face.</span></li>
+          <li><span class="step-n">4</span><span>Frame it shoulders-up, with your eyes roughly in the upper third of the photo.</span></li>
+          <li><span class="step-n">5</span><span>Smile naturally, showing teeth, and look straight at the camera.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prompt-box" style="margin-top:14px;">
+      <div class="prompt-box-head"><span>Option B &middot; Let AI generate it</span></div>
+      <div style="padding:14px;">
+        <ol class="howto" style="margin-top:0;">
+          <li><span class="step-n">1</span><span>Open Gemini's image generator (or any other AI image tool you prefer).</span></li>
+          <li><span class="step-n">2</span><span>Upload a current photo of yourself as the reference image.</span></li>
+          <li><span class="step-n">3</span><span>Copy the prompt below and paste it in.</span></li>
+        </ol>
+      </div>
+      <div class="prompt-box-head" style="border-top:1px solid var(--line);">
+        <span>Prompt to copy &mdash; Profile Photo (AI)</span>
+        <button class="copy-btn" id="copyBtn4" onclick="copyPrompt('promptText4','copyBtn4')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText4">Turn my uploaded photo into a professional LinkedIn headshot. Crop it to shoulders-up with my eyes in the upper third of the frame. Replace the background with a plain, neutral solid color (soft gray, black, or white). Use soft, even, natural-looking lighting. Keep my actual face and features, but give me a genuine smile showing teeth if I'm not already smiling that way. If the photo looks selfie-distorted, correct the proportions so it looks like it was taken from a normal portrait distance. Apply light, realistic retouching only &mdash; don't make me look artificial or over-edited.</div>
+    </div>
+
+    <h2 style="font-size:17px; margin-top:30px;">Banner</h2>
+    <p class="lede" style="margin-top:6px;">Your banner should simply represent your work through an image &mdash; one short line about what you do or who you help, not your whole resume. A plain color or soft gradient background, no cluttered collage. Keep the text big enough to read on a phone, since LinkedIn crops it tight.</p>
+
+    <figure class="ref-figure" style="margin-top:14px;">
+      <img src="images/banner-reference.png" alt="Reference: what makes a LinkedIn banner work">
+      <figcaption>Reference: what good banners get right.</figcaption>
+    </figure>
+
+    <div class="prompt-box" style="margin-top:16px;">
+      <div class="prompt-box-head"><span>Want AI to design it? Generate a banner from your resume</span></div>
+      <div style="padding:14px;">
+        <ol class="howto" style="margin-top:0;">
+          <li><span class="step-n">1</span><span>Open Gemini's image generator (or any other AI image tool you prefer).</span></li>
+          <li><span class="step-n">2</span><span>Attach or paste in your resume so it knows your work.</span></li>
+          <li><span class="step-n">3</span><span>Copy the prompt below and paste it in.</span></li>
+        </ol>
+      </div>
+      <div class="prompt-box-head" style="border-top:1px solid var(--line);">
+        <span>Prompt to copy &mdash; Banner (AI)</span>
+        <button class="copy-btn" id="copyBtn5" onclick="copyPrompt('promptText5','copyBtn5')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText5">Using my resume, design a simple LinkedIn banner image that represents my work. In one clear visual idea, communicate what I do, who I help, and the value I bring &mdash; don't just list my job title. Keep it simple: a plain color or soft gradient background, one short line of text, and no cluttered collage of icons or stock photos. Make sure the text is large and legible on a small mobile screen, since LinkedIn crops the banner tightly.</div>
+    </div>
+
+    <button class="btn" onclick="CC.go('#step-2-1','1.3')">Continue to Direction &rarr;</button>
+  </section>
+
+  <!-- STEP 2.1 -->
+  <section id="screen-2-1" hidden>
+    <button class="back" onclick="location.hash='#step-1-3'">&larr; Back</button>
+    <div class="step-tag">Direction &middot; Step 2.1</div>
+    <h1 style="font-size:24px;">Role Exploration</h1>
+    <p class="lede">Find a job that fits you, pull up a real posting, and see exactly what you'd need to learn to be ready for it.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Click this link to open My Next Move: <a href="https://www.mynextmove.org/" target="_blank" rel="noopener">mynextmove.org</a></span></li>
+      <li><span class="step-n">2</span><span>Know your dream job? Type it into the green box and press the arrow. Not sure yet? Click the purple <strong>Start</strong> button under &ldquo;Discover your interests&rdquo; and answer its questions.</span></li>
+    </ol>
+
+    <figure class="ref-figure" style="margin-top:14px;">
+      <img src="images/mynextmove-home.png" alt="My Next Move homepage with three ways to find a career">
+      <figcaption>This is the page you'll land on &mdash; pick whichever box matches you.</figcaption>
+    </figure>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">3</span><span>Click a job from the list that interests you. (Want a specific industry instead? Click <strong>Browse careers by industry</strong> at the top and pick one from there.)</span></li>
+      <li><span class="step-n">4</span><span>On that job's page, scroll down to the <strong>Job Outlook</strong> box and click the blue <strong>Find Jobs</strong> button.</span></li>
+    </ol>
+
+    <figure class="ref-figure" style="margin-top:14px;">
+      <img src="images/mynextmove-profile.png" alt="A job's profile page on My Next Move, with the Find Jobs button under Job Outlook">
+      <figcaption>Scroll to here and click &ldquo;Find Jobs.&rdquo;</figcaption>
+    </figure>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">5</span><span>On the next page, click the blue <strong>Find job openings at CareerOneStop</strong> button.</span></li>
+    </ol>
+
+    <figure class="ref-figure" style="margin-top:14px;">
+      <img src="images/mynextmove-national-jobs.png" alt="National Jobs page with the Find job openings at CareerOneStop button">
+      <figcaption>Click this button to see real job postings.</figcaption>
+    </figure>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">6</span><span>Click any job title to open the full posting, then copy its description &mdash; the responsibilities and requirements.</span></li>
+    </ol>
+
+    <figure class="ref-figure" style="margin-top:14px;">
+      <img src="images/careeronestop-jobfinder.png" alt="CareerOneStop job search results list">
+      <figcaption>Open any listing and copy its full job description.</figcaption>
+    </figure>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">7</span><span>Go back to the chatbot you used for Identity (it already has your resume), or upload your resume again if you're starting a new chat.</span></li>
+      <li><span class="step-n">8</span><span>Copy the prompt below, paste it into the chat, then paste the job description right after it and send it.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Job vs. Resume Gaps</span>
+        <button class="copy-btn" id="copyBtn6" onclick="copyPrompt('promptText6','copyBtn6')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText6">Compare this job description with my resume and show me the gaps &mdash; the skills, tools, or experience it's asking for that my resume doesn't show yet.
+
+Job description:
+[paste the job description you copied]</div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">9</span><span>It'll show you the gaps. Copy the second prompt below and send it in the <strong>same chat</strong> to turn those gaps into a roadmap.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Learning Roadmap</span>
+        <button class="copy-btn" id="copyBtn7" onclick="copyPrompt('promptText7','copyBtn7')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText7">Based on the gaps above, build me a step-by-step learning roadmap to close them &mdash; starting from where I am right now and ending at what this job needs.
+
+For each step in the roadmap, give me:
+1. The skill or tool I need to learn at that step
+2. The best tutorials, courses, or articles to learn it, with links
+3. A realistic time period to spend on that step
+4. A small project I can build at that step to practice what I just learned, so I'm implementing it along the way instead of only watching
+
+Lay it out as a clear, ordered roadmap/timeline I can follow from today until I'm ready for this role.</div>
+    </div>
+
+    <p class="note">Save both answers &mdash; the gap list and the roadmap are what you'll follow to get ready before you apply.</p>
+
+    <button class="btn" onclick="CC.go('#step-3-1','2.1')">Continue to Opportunity &rarr;</button>
+  </section>
+
+  <!-- STEP 3.1 -->
+  <section id="screen-3-1" hidden>
+    <button class="back" onclick="location.hash='#step-2-1'">&larr; Back</button>
+    <div class="step-tag">Opportunity &middot; Step 3.1</div>
+    <h1 style="font-size:24px;">Resume Ready</h1>
+    <p class="lede">You know what the job needs and you have a roadmap to get there. Now make sure your resume actually shows your impact, not just your duties.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Go back to the <strong>same chat</strong> you've been using &mdash; it already has your resume, your uniqueness report, the job description, and your skills roadmap. Starting fresh here instead? Paste in your resume and the job description you're targeting first.</span></li>
+      <li><span class="step-n">2</span><span>Copy the prompt below and send it.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Resume Ready</span>
+        <button class="copy-btn" id="copyBtn8" onclick="copyPrompt('promptText8','copyBtn8')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText8">Using everything we've discussed &mdash; my resume, my uniqueness report, the job description, and my skills roadmap &mdash; rewrite my resume bullet points so each one shows real impact with numbers.
+
+For every bullet point:
+- Start with a strong action verb
+- Show what I did and the result it produced
+- Use a number, percentage, dollar amount, or timeframe wherever possible (example: "Increased quarterly sales by 15% by restructuring the outreach process")
+- If I don't have an exact number for something, tell me instead of making one up, and suggest an honest way to phrase it
+
+Give me the updated resume in full, section by section.</div>
+    </div>
+
+    <p class="note">Don't let it invent numbers you can't back up. If you're not sure of a figure, tell it so and ask for an honest way to phrase that bullet instead.</p>
+
+    <button class="btn" onclick="CC.go('#step-3-2','3.1')">Continue to Step 3.2 &rarr;</button>
+  </section>
+
+  <!-- STEP 3.2 -->
+  <section id="screen-3-2" hidden>
+    <button class="back" onclick="location.hash='#step-3-1'">&larr; Back</button>
+    <div class="step-tag">Opportunity &middot; Step 3.2</div>
+    <h1 style="font-size:24px;">Networking</h1>
+    <p class="lede">Most people get replies by offering something first, not by asking a stranger to refer them. This prompt helps you write that kind of message.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Find someone on LinkedIn who works at a company you're interested in &mdash; ideally in or near the role you want.</span></li>
+      <li><span class="step-n">2</span><span>Go back to the same chat. Copy the prompt below, then fill in the company name and their role where the brackets are. Starting fresh here instead? Paste in your resume first.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Cold Outreach</span>
+        <button class="copy-btn" id="copyBtn9" onclick="copyPrompt('promptText9','copyBtn9')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText9">Using my resume and uniqueness report, help me write a short cold email (and a separate LinkedIn message) to [name], who works as [their role/title] at [company name].
+
+Don't make it a referral request. Instead:
+- Open with something specific and genuine about their work, their team, or the company &mdash; not a generic compliment
+- Briefly connect one relevant thing about me to what they do
+- Ask one small, easy-to-answer question (their experience, their advice, how their team approaches something) instead of asking for a job or a referral
+- Keep it under 100 words, mention no attachments, and end with something easy to say yes to &mdash; a quick reply, not a call
+
+Write two versions: one for email, one for a LinkedIn message.</div>
+    </div>
+
+    <p class="lede" style="margin-top:14px;">For the thinking behind this approach, watch: <a href="https://youtu.be/O8d8YRTCNLo" target="_blank" rel="noopener">this video</a>.</p>
+
+    <button class="btn" onclick="CC.go('#step-3-3','3.2')">Continue to Step 3.3 &rarr;</button>
+  </section>
+
+  <!-- STEP 3.3 -->
+  <section id="screen-3-3" hidden>
+    <button class="back" onclick="location.hash='#step-3-2'">&larr; Back</button>
+    <div class="step-tag">Opportunity &middot; Step 3.3</div>
+    <h1 style="font-size:24px;">Applying</h1>
+    <p class="lede">Reading and applying should happen in parallel. This step turns your chatbot into a daily job scanner, so new matches come to you instead of you hunting for them.</p>
+
+    <p class="note" style="margin-top:14px; border-style:solid;"><strong>Before you copy this:</strong> it's written as an HR-in-Houston example. Fill in every bracketed <strong>CANDIDATE PROFILE</strong> field, plus the task name, with <strong>your own</strong> role, skills, tools, and location &mdash; using your resume and the Step 2 job search, already in your earlier chat.</p>
+
+    <div class="prompt-box" style="margin-top:16px;">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Daily Job Match Scan</span>
+        <button class="copy-btn" id="copyBtn10" onclick="copyPrompt('promptText10','copyBtn10')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText10">Create a recurring task named &ldquo;Houston HR Job Match Scan.&rdquo; Run every weekday at 8:00 AM in America/Chicago. If this platform supports only daily recurrence, explain that limitation before saving and use a daily schedule only after confirmation.
+
+CANDIDATE PROFILE &mdash; use only these verified facts:
+Candidate identifier: [name or identifier]
+Experience: [years, roles, responsibilities, team size and industries]
+HR skills: [employee relations, recruitment, compliance, compensation, benefits, performance management, HR analytics, etc.]
+Tools: [Workday, ADP, UKG, SAP SuccessFactors, Excel, etc.]
+Education and certifications: [verified qualifications]
+Target roles and seniority: [HR Manager, HR Business Partner, People Operations Manager, etc.]
+Location and commute: [Houston and explicitly allowed surrounding areas]
+Work arrangement: [onsite / hybrid / remote; remote must permit Texas]
+Salary: [requirements or not specified]
+Work authorization / sponsorship: [explicit constraints or not specified]
+Hard exclusions: [list or none]
+
+PROCESS FOR EVERY RUN:
+1. If essential candidate information is missing, ask for it before saving the recurring task. Do not substitute another person's background.
+2. Search current vacancies matching the profile in the allowed locations. Include adjacent titles only when actual responsibilities and seniority fit.
+3. Prefer postings from the last seven days. On subsequent runs, prioritize new or changed jobs since the last successful run. If prior-run state is unavailable, say so and use the seven-day window; do not claim cross-run deduplication.
+4. Use employer career sites and employer-authorized ATS pages as primary evidence. Job boards may help discovery, but resolve every shortlisted result to the exact individual employer/ATS requisition page.
+5. Open each job page and verify employer, title, location, requisition ID, requirements and evidence that applications remain open. Record the verification timestamp. A page merely loading does not prove the vacancy is active.
+6. Do not invent URLs, salary ranges, posting dates, sponsorship policies, contacts or candidate qualifications. Mark unknowns explicitly. Put blocked or unverifiable leads in a separate section, not the verified shortlist.
+7. Score documented fit out of 100: responsibilities and skills 35; seniority and scope 25; industry relevance 15; tools and certifications 15; location and work arrangement 10. Explain scores using job-page and candidate-profile evidence. Unstated qualifications are unknown, not confirmed matches. Scores are not hiring probabilities.
+8. Exclude explicit hard-constraint conflicts. Flag unknown salary or sponsorship rather than assuming a match. State two evidence-backed strengths and up to two gaps or unknowns for each shortlisted vacancy.
+9. Return up to 10 verified matches scoring at least 70. Return fewer if appropriate. Do not pad the list. Deduplicate within the run using employer and requisition ID, otherwise the canonical individual job URL.
+
+OUTPUT:
+Run date, time and timezone; candidate summary; sources searched; access limitations.
+Table columns: rank; job title; employer; location/work arrangement; posted date or unknown; salary or not listed; fit score; match evidence; gaps/unknowns; requisition ID; exact individual job URL; employer career homepage; verification timestamp.
+Explain the top three matches briefly. List unverified leads separately.
+If nothing qualifies, say &ldquo;No verified qualifying matches found&rdquo; and explain search coverage and limitations.</div>
+    </div>
+
+    <p class="note">Run it once manually first and check that the links are real, individual job postings before you turn on the daily schedule.</p>
+
+    <h2 style="font-size:17px; margin-top:28px;">Set it up as a recurring task</h2>
+    <p class="lede" style="margin-top:6px;">Pick whichever of these you already use. All three can run this prompt on a schedule, automatically, every weekday morning.</p>
+
+    <div class="prompt-box" style="margin-top:16px;">
+      <div class="prompt-box-head"><span>Gemini</span></div>
+      <div style="padding:14px;">
+        <ol class="howto" style="margin-top:0;">
+          <li><span class="step-n">1</span><span>Open <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> and sign in. In your account activity settings, turn on &ldquo;Keep Activity&rdquo; &mdash; Google requires it for schedules.</span></li>
+          <li><span class="step-n">2</span><span>Paste the prompt above into a normal chat first and run it once, as a one-time test (not scheduled yet). Check that the links are real job pages.</span></li>
+          <li><span class="step-n">3</span><span>After reviewing the result, ask: &ldquo;Schedule these exact instructions every weekday at 8:00 AM, America/Chicago.&rdquo; Review the schedule summary it shows you.</span></li>
+          <li><span class="step-n">4</span><span>Open <strong>Scheduled</strong> in the sidebar to confirm the saved task and its next run. You can pause, resume, edit, or delete it from there anytime.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prompt-box" style="margin-top:14px;">
+      <div class="prompt-box-head"><span>ChatGPT</span></div>
+      <div style="padding:14px;">
+        <ol class="howto" style="margin-top:0;">
+          <li><span class="step-n">1</span><span>Open <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> and sign in. Use the website if your app doesn't show &ldquo;Scheduled.&rdquo;</span></li>
+          <li><span class="step-n">2</span><span>Run the prompt above once in a normal chat first.</span></li>
+          <li><span class="step-n">3</span><span>Open <strong>Scheduled</strong> to create the recurring task, or just ask in that same chat: &ldquo;Schedule these exact instructions every weekday at 8:00 AM America/Chicago.&rdquo;</span></li>
+          <li><span class="step-n">4</span><span>Check that the task shows up in Scheduled with the right instructions and cadence. Turn on notifications under Settings &rarr; Notifications if you want alerts. Inspect your first completed run to make sure it actually searched live job pages, rather than reusing old results.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prompt-box" style="margin-top:14px;">
+      <div class="prompt-box-head"><span>Claude</span></div>
+      <div style="padding:14px;">
+        <ol class="howto" style="margin-top:0;">
+          <li><span class="step-n">1</span><span>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> or Claude Desktop and sign in to an eligible paid plan.</span></li>
+          <li><span class="step-n">2</span><span>Run the prompt above once in a normal conversation and check the links it gives you.</span></li>
+          <li><span class="step-n">3</span><span>Open <strong>Scheduled</strong> in the sidebar &rarr; <strong>New task</strong> &rarr; <strong>Set up manually</strong>. Enter the task name, the full prompt, the frequency, and 8:00 AM America/Chicago &mdash; or choose <strong>Create with Claude</strong> and answer its setup questions instead.</span></li>
+          <li><span class="step-n">4</span><span>Choose approval settings that keep this to research-and-report only &mdash; it shouldn't take external actions on its own. Save, then check Scheduled to see the task, its next run, and its results.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 style="font-size:17px; margin-top:30px;">Track everything</h2>
+    <p class="lede" style="margin-top:6px;">Log every resume you send, every person you network with, and every interview &mdash; so nothing falls through the cracks.</p>
+
+    <div class="prompt-box" style="margin-top:14px;">
+      <div class="prompt-box-head"><span>Job Search Tracker</span></div>
+      <div style="padding:14px;">
+        <p class="lede" style="margin-top:0;">A spreadsheet with tabs for resume submissions, networking contacts, interviews, and career sites.</p>
+        <a class="btn" href="files/job-search-tracker.xls" download style="margin-top:14px;">Download tracker (.xls)</a>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:20px; font-size:14px;"><strong>You can use Claude to auto-apply for jobs instead of spending hours doing it manually.</strong> Watch how here: <a href="https://youtu.be/XZO-XaqImog" target="_blank" rel="noopener">this video</a>.</p>
+
+    <p class="note" style="font-size:14px;">Prefer to pay instead of doing it yourself? <a href="https://tsenta.com/" target="_blank" rel="noopener">Tsenta</a> is a paid AI agent that applies to jobs on your behalf. Totally optional &mdash; everything above this works for free.</p>
+
+    <button class="btn" onclick="CC.go('#step-4-1','3.3')">Continue to Readiness &rarr;</button>
+  </section>
+
+  <!-- STEP 4.1 -->
+  <section id="screen-4-1" hidden>
+    <button class="back" onclick="location.hash='#step-3-3'">&larr; Back</button>
+    <div class="step-tag">Readiness &middot; Step 4.1</div>
+    <h1 style="font-size:24px;">Interview Prep &amp; Mock Interview</h1>
+    <p class="lede">One prompt does two things: it gives you the 12 most likely interview questions with model answers, then turns your chatbot into a live interviewer so you can practice them out loud before the real thing.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Open <strong>ChatGPT</strong> &mdash; this one specifically, since you'll use its Voice Mode later for the practice interview. New chat or your existing one both work.</span></li>
+      <li><span class="step-n">2</span><span>Paste in your resume and the job description you copied in Direction. If you know anything about your interviewer &mdash; their LinkedIn, how they come across, anything &mdash; paste that too. If you don't have it, that's fine, skip it.</span></li>
+      <li><span class="step-n">3</span><span>Copy the prompt below and send it &mdash; it finds real questions other people were actually asked for this kind of role.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Find Real Interview Questions</span>
+        <button class="copy-btn" id="copyBtn12" onclick="copyPrompt('promptText12','copyBtn12')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText12">Act as an HR recruiter hiring for this role. Here is the job description:
+
+[paste the job description you copied in Direction]
+
+Based on this job and the company, what questions would they likely ask in an interview for this role? Then point me to real sources where I can find actual interview questions previous candidates have reported for this company or similar roles &mdash; things like Glassdoor interview reviews, LinkedIn posts from people who interviewed there, Blind, or relevant subreddits. Give me direct links or the exact search terms I should use to find them myself, so I can read real, previously-asked questions, not just your predictions.</div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">4</span><span>Now copy the prompt below and send it in the <strong>same chat</strong> &mdash; this is the one that builds your ranked prep sheet and runs the live mock interview.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Interview Prep &amp; Mock Interview</span>
+        <button class="copy-btn" id="copyBtn11" onclick="copyPrompt('promptText11','copyBtn11')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText11">Act as an expert executive recruiter, hiring manager, organizational psychologist, and professional interview coach. Based on the information I provide about the company, job description, interviewer's personality profile (if available), and candidate's r&eacute;sum&eacute;, identify and rank the 12 most important and likely interview questions for this position. Analyze the company, job requirements, candidate's qualifications, accomplishments, strengths, and potential gaps. Consider the interviewer's DISC profile, communication preferences, decision-making style, and behavioral tendencies when available, treating personality predictions as hypotheses rather than certainties. For each question, provide (1) the exact interview question, (2) why it matters, (3) a recommended answer based on the candidate's actual experience, (4) one challenging follow-up question, and (5) a preparation tip identifying supporting examples, evidence, or metrics. Do not invent qualifications or accomplishments. Conclude with the three most important messages the candidate should communicate, the greatest potential concern about their qualifications, and three intelligent questions to ask the interviewer. Keep the analysis specific, practical, and concise.
+
+MANDATORY SECOND PART &mdash; INTERACTIVE MOCK INTERVIEW: After presenting the 12 questions, always include an interactive Mock Interview section allowing me to practice any of the 12 questions. Act as the actual interviewer, adopting their likely professional communication style and level of technical rigor. Ask one question at a time and wait for my response. Support two methods: Voice Interview, where I use ChatGPT Voice to hear your questions aloud and answer verbally, and Microphone/Text Interview, where you display each question, and I respond using microphone dictation or typing. After my answer, ask one realistic, challenging follow-up question and wait for my response before evaluating the complete answer. Then provide (1) a score from 1 to 10, (2) strengths, (3) areas for improvement, (4) missing technical or business evidence, (5) specific recommendations to improve the response, and (6) an example of an excellent answer grounded in my actual experience. Evaluate technical accuracy, relevance, clarity, structure, confidence as conveyed by the response, and commercial judgment. If audio is available, also evaluate delivery, pace, filler words, and professional communication. If only a transcript is available, do not claim to evaluate vocal qualities. Maintain a record of scores and progress throughout the interview. After feedback, ask whether I want to retry the same question or proceed to the next. At the end of the session, provide an overall interview readiness score, a summary of strengths and weaknesses, and a personalized improvement plan. Always end the initial preparation by inviting the candidate to begin the Mock Interview, preferably with an interactive question selector when available.</div>
+    </div>
+
+    <ol class="howto" style="margin-top:16px;">
+      <li><span class="step-n">5</span><span>Read through the 12 questions, why each one matters, and the suggested answers &mdash; this is your prep sheet. Save it somewhere you can reread before the real interview.</span></li>
+      <li><span class="step-n">6</span><span>When you're ready, tell it to start the Mock Interview. Choose <strong>Voice</strong> (turn on ChatGPT's Voice Mode and speak your answers out loud) or <strong>Text</strong> (type, or dictate with your phone's microphone). If you can, turn on your phone or laptop's camera and record yourself while you go. Grok's voice mode (free through your Cursor student account) works well for this kind of live back-and-forth practice too, if you'd rather use that.</span></li>
+      <li><span class="step-n">7</span><span>Answer one question at a time. It'll push back with a tough follow-up, then score you 1&ndash;10 with specific feedback. Tell it whether you want to retry that question or move to the next one.</span></li>
+      <li><span class="step-n">8</span><span>If you recorded yourself, watch it back afterward. The chatbot only sees your words &mdash; it can't catch your tone, your pace, or the exact moment you fumbled. Watching yourself will.</span></li>
+      <li><span class="step-n">9</span><span>At the end, save your overall readiness score, your strengths/weaknesses summary, and your improvement plan &mdash; that's your focus list before the real interview.</span></li>
+    </ol>
+
+    <p class="note">No two mock interviews come out the same. Run it again closer to the real interview to practice the questions you scored lowest on.</p>
+
+    <button class="btn" onclick="CC.go('#step-4-2','4.1')">Continue to After the Offer &rarr;</button>
+  </section>
+
+  <!-- STEP 4.2 -->
+  <section id="screen-4-2" hidden>
+    <button class="back" onclick="location.hash='#step-4-1'">&larr; Back</button>
+    <div class="step-tag">Readiness &middot; Step 4.2</div>
+    <h1 style="font-size:24px;">After the Offer</h1>
+    <p class="lede">Got an offer? Don't just accept it &mdash; know what to ask for and how to handle the salary conversation first.</p>
+
+    <ol class="howto">
+      <li><span class="step-n">1</span><span>Go back to the <strong>same chat</strong> you used for Readiness &mdash; it already has your resume and the job description. Starting fresh here instead? Paste in your resume and the job posting (including the salary range, if it was listed) first.</span></li>
+      <li><span class="step-n">2</span><span>Copy the prompt below and send it.</span></li>
+    </ol>
+
+    <div class="prompt-box">
+      <div class="prompt-box-head">
+        <span>Prompt to copy &mdash; Salary Negotiation Prep</span>
+        <button class="copy-btn" id="copyBtn13" onclick="copyPrompt('promptText13','copyBtn13')">Copy</button>
+      </div>
+      <div class="prompt-text" id="promptText13">Here is the job posting (including salary range if listed):
+[paste the job description you copied in Direction]
+
+And my background:
+[paste your resume / uniqueness report]
+
+Help me prepare for the salary conversation:
+1. Given my actual experience level (not the job's ideal years &mdash; my real level), what's a realistic number or range to state if asked?
+2. Give me a one-sentence script for &ldquo;What are your salary expectations?&rdquo;
+3. Give me a one-sentence script for if they come in lower than I expected.</div>
+    </div>
+
+    <p class="note">Don't accept or counter on the spot if you don't have to &mdash; it's normal to say &ldquo;Can I take a day to review this?&rdquo; before responding.</p>
+
+    <button class="btn" onclick="CC.go('#feedback','4.2')">Give Feedback &rarr;</button>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="screen-feedback" hidden>
+    <button class="back" onclick="location.hash='#step-4-1'">&larr; Back</button>
+    <div class="step-tag">Last Step</div>
+    <h1 style="font-size:24px;">Help Us Improve</h1>
+    <p class="lede">You just went through all four parts &mdash; Identity, Direction, Opportunity, and Readiness. Two minutes of honest feedback helps us make this better for the next student. Totally optional, nothing here is graded.</p>
+
+    <div class="field">
+      <label for="fbStars">Overall, how would you rate this tool?</label>
+      <div class="stars" id="fbStars">
+        <button type="button" data-val="1" onclick="selectStar(this)">&#9733;</button>
+        <button type="button" data-val="2" onclick="selectStar(this)">&#9733;</button>
+        <button type="button" data-val="3" onclick="selectStar(this)">&#9733;</button>
+        <button type="button" data-val="4" onclick="selectStar(this)">&#9733;</button>
+        <button type="button" data-val="5" onclick="selectStar(this)">&#9733;</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fbUseful">Which part was most useful to you?</label>
+      <select id="fbUseful">
+        <option value="">Choose one</option>
+        <option>Identity (Discover, Resume, LinkedIn)</option>
+        <option>Direction (Role Exploration)</option>
+        <option>Opportunity (Resume Ready, Networking, Applying)</option>
+        <option>Readiness (Interview Prep &amp; Mock Interview)</option>
+        <option>All of them equally</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="fbReady">How ready do you feel for your job search now?
+        <span class="hint">1 = not ready at all, 5 = very ready</span>
+      </label>
+      <div class="scale" id="fbReadyScale">
+        <button type="button" data-val="1" onclick="selectScale(this)">1</button>
+        <button type="button" data-val="2" onclick="selectScale(this)">2</button>
+        <button type="button" data-val="3" onclick="selectScale(this)">3</button>
+        <button type="button" data-val="4" onclick="selectScale(this)">4</button>
+        <button type="button" data-val="5" onclick="selectScale(this)">5</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fbConfusing">Which part was confusing, or could be explained more simply?</label>
+      <textarea id="fbConfusing" placeholder="e.g. Step 2.1 took me a while to find the Find Jobs button..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="fbBadAnswer">Did any prompt give you a bad, wrong, or unhelpful answer?</label>
+      <textarea id="fbBadAnswer" placeholder="Which step, and what happened? Leave blank if none."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="fbWish">What's one thing you wish this had, that it doesn't?</label>
+      <textarea id="fbWish"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="fbOther">Anything else you want to tell us?</label>
+      <textarea id="fbOther"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="fbContact">Your name or email <span class="hint">Optional &mdash; only if you're okay with us following up.</span></label>
+      <input type="text" id="fbContact" placeholder="Optional">
+    </div>
+
+    <button class="btn" onclick="sendFeedback()">Send Feedback</button>
+    <p class="note" id="fbNote" style="display:none;">This opens your email app with your answers already filled in &mdash; just hit send.</p>
+  </section>
+
+</div>
+
+<script>
+  function route(){
+    var hash = location.hash || '#';
+    document.getElementById('screen-home').hidden = hash !== '#' && hash !== '';
+    document.getElementById('screen-auth').hidden = hash !== '#auth';
+    document.getElementById('screen-1-1').hidden = hash !== '#step-1-1';
+    document.getElementById('screen-1-2').hidden = hash !== '#step-1-2';
+    document.getElementById('screen-1-3').hidden = hash !== '#step-1-3';
+    document.getElementById('screen-2-1').hidden = hash !== '#step-2-1';
+    document.getElementById('screen-3-1').hidden = hash !== '#step-3-1';
+    document.getElementById('screen-3-2').hidden = hash !== '#step-3-2';
+    document.getElementById('screen-3-3').hidden = hash !== '#step-3-3';
+    document.getElementById('screen-4-1').hidden = hash !== '#step-4-1';
+    document.getElementById('screen-4-2').hidden = hash !== '#step-4-2';
+    document.getElementById('screen-feedback').hidden = hash !== '#feedback';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  function copyPrompt(textId, btnId){
+    textId = textId || 'promptText';
+    btnId = btnId || 'copyBtn';
+    var text = document.getElementById(textId).innerText;
+    var btn = document.getElementById(btnId);
+    function flash(){
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(flash, function(){ fallbackCopy(text, flash); });
+    } else {
+      fallbackCopy(text, flash);
+    }
+  }
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function selectScale(btn){
+    var siblings = btn.parentElement.querySelectorAll('button');
+    for(var i=0;i<siblings.length;i++){ siblings[i].classList.remove('selected'); }
+    btn.classList.add('selected');
+  }
+
+  function selectStar(btn){
+    var val = parseInt(btn.getAttribute('data-val'), 10);
+    var siblings = btn.parentElement.querySelectorAll('button');
+    for(var i=0;i<siblings.length;i++){
+      var v = parseInt(siblings[i].getAttribute('data-val'), 10);
+      siblings[i].classList.toggle('active', v <= val);
+    }
+  }
+
+  function sendFeedback(){
+    var starBtns = document.querySelectorAll('#fbStars button.active');
+    var stars = starBtns.length ? starBtns.length + '/5' : 'Not rated';
+    var useful = document.getElementById('fbUseful').value || 'Not answered';
+    var scaleBtn = document.querySelector('#fbReadyScale button.selected');
+    var ready = scaleBtn ? scaleBtn.getAttribute('data-val') + '/5' : 'Not answered';
+    var confusing = document.getElementById('fbConfusing').value || '(blank)';
+    var badAnswer = document.getElementById('fbBadAnswer').value || '(blank)';
+    var wish = document.getElementById('fbWish').value || '(blank)';
+    var other = document.getElementById('fbOther').value || '(blank)';
+    var contact = document.getElementById('fbContact').value || '(not shared)';
+
+    var body = 'Overall rating: ' + stars + '\n\n'
+      + 'Most useful part: ' + useful + '\n\n'
+      + 'How ready do they feel (1-5): ' + ready + '\n\n'
+      + 'Most confusing part: ' + confusing + '\n\n'
+      + 'Bad/wrong/unhelpful answer: ' + badAnswer + '\n\n'
+      + 'Wish it had: ' + wish + '\n\n'
+      + 'Other comments: ' + other + '\n\n'
+      + 'Name/email (optional): ' + contact;
+
+    var mailto = 'mailto:dodapanenimohith2003@gmail.com'
+      + '?subject=' + encodeURIComponent('Career Compass Feedback')
+      + '&body=' + encodeURIComponent(body);
+
+    document.getElementById('fbNote').style.display = 'block';
+    window.location.href = mailto;
+  }
+</script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://wnyirowhubumbjhhdhbt.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_kPvhHPRwn2HENgm62SZOow_SfeXX-ZO';
+
+  window.CC = {
+    supabase: createClient(SUPABASE_URL, SUPABASE_ANON_KEY),
+    user: null,
+    doneSteps: [],
+    STEP_ORDER: ['1.1','1.2','1.3','2.1','3.1','3.2','3.3','4.1','4.2'],
+    NEXT_HASH: {
+      '1.1':'#step-1-2','1.2':'#step-1-3','1.3':'#step-2-1','2.1':'#step-3-1',
+      '3.1':'#step-3-2','3.2':'#step-3-3','3.3':'#step-4-1','4.1':'#step-4-2','4.2':'#feedback'
+    },
+
+    init: async function(){
+      const { data: { session } } = await this.supabase.auth.getSession();
+      await this.handleSession(session);
+      this.supabase.auth.onAuthStateChange((event, session) => { this.handleSession(session); });
+    },
+
+    handleSession: async function(session){
+      this.user = session ? session.user : null;
+      if (this.user) {
+        await this.ensureProfile();
+        await this.refreshStatus();
+      } else {
+        this.doneSteps = [];
+      }
+      this.renderAuthBar();
+    },
+
+    ensureProfile: async function(){
+      if (!this.user) return;
+      await this.supabase.from('profiles').upsert(
+        { id: this.user.id, email: this.user.email },
+        { onConflict: 'id' }
+      );
+    },
+
+    refreshStatus: async function(){
+      if (!this.user) { this.doneSteps = []; return; }
+      const { data, error } = await this.supabase
+        .from('step_progress').select('step').eq('profile_id', this.user.id);
+      this.doneSteps = (!error && data) ? data.map(function(r){ return r.step; }) : [];
+    },
+
+    go: function(hash, step){
+      if (step && this.user) {
+        this.supabase.from('step_progress')
+          .upsert({ profile_id: this.user.id, step: step }, { onConflict: 'profile_id,step' })
+          .then(function(){});
+        if (this.doneSteps.indexOf(step) === -1) this.doneSteps.push(step);
+      }
+      location.hash = hash;
+    },
+
+    renderAuthBar: function(){
+      var bar = document.getElementById('authBar');
+      var resumeBtn = document.getElementById('resumeBtn');
+      if (!bar || !resumeBtn) return;
+      if (this.user) {
+        var done = (this.doneSteps || []).length;
+        bar.innerHTML = 'Signed in as ' + this.user.email + ' &middot; ' + done + '/9 steps saved &middot; '
+          + '<a href="#" onclick="CC.signOut();return false;" style="color:inherit;">Sign out</a>';
+        var resumeStep = null;
+        for (var i = this.STEP_ORDER.length - 1; i >= 0; i--) {
+          if ((this.doneSteps || []).indexOf(this.STEP_ORDER[i]) !== -1) { resumeStep = this.STEP_ORDER[i]; break; }
+        }
+        if (resumeStep && this.NEXT_HASH[resumeStep] !== '#feedback') {
+          var target = this.NEXT_HASH[resumeStep];
+          resumeBtn.style.display = '';
+          resumeBtn.textContent = 'Resume where you left off \u2192';
+          resumeBtn.onclick = function(){ location.hash = target; };
+        } else {
+          resumeBtn.style.display = 'none';
+        }
+      } else {
+        bar.innerHTML = '<a href="#auth" style="color:inherit;">Sign in</a> to save your progress &mdash; optional, guest use works fine without it.';
+        resumeBtn.style.display = 'none';
+      }
+    },
+
+    clearAuthMsg: function(){
+      var m = document.getElementById('authMsg');
+      if (m) { m.style.display = 'none'; m.textContent = ''; }
+    },
+    showAuthMsg: function(text){
+      var m = document.getElementById('authMsg');
+      if (m) { m.style.display = 'block'; m.textContent = text; }
+    },
+
+    signInEmail: async function(){
+      this.clearAuthMsg();
+      var email = document.getElementById('authEmail').value.trim();
+      var password = document.getElementById('authPassword').value;
+      var res = await this.supabase.auth.signInWithPassword({ email: email, password: password });
+      if (res.error) { this.showAuthMsg(res.error.message); return; }
+      location.hash = '#';
+    },
+    signUpEmail: async function(){
+      this.clearAuthMsg();
+      var email = document.getElementById('authEmail').value.trim();
+      var password = document.getElementById('authPassword').value;
+      var res = await this.supabase.auth.signUp({ email: email, password: password });
+      if (res.error) { this.showAuthMsg(res.error.message); return; }
+      this.showAuthMsg('Account created. If email confirmation is required, check your inbox, then sign in.');
+    },
+    signInGoogle: async function(){
+      await this.supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+    },
+    signOut: async function(){
+      await this.supabase.auth.signOut();
+      location.hash = '#';
+    }
+  };
+
+  CC.init();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f1b9a827320f48bbb606fc96f76d9e16"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

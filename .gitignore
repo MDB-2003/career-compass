@@ -1,0 +1,9 @@
+.env
+.DS_Store
+.vscode/
+# Student feedback log: names and emails
+feedback/
+# Third-party template (not mine to republish)
+files/
+# Reference images from other sources (screenshots, stock photos, someone else's infographic)
+images/
